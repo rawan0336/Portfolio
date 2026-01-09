@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Your CSS goes here */
+        body {
+            background-color: black;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* This makes sure your images/buttons don't explode off the screen */
+        img, .liver-button {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+    <title>Rawan Aljeshi | AI Portfolio Arcade</title>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bungee+Outline&family=Outfit:wght@400;900&family=Space+Mono:wght@400;700&family=VT323&display=swap');
+
+      /* GLOBAL 150% ZOOM FOR DESKTOP BROWSERS */
+      html {
+        zoom: 150%; 
+        -moz-transform: scale(1.5); 
+        -moz-transform-origin: top center;
+        background-color: #0d001a;
+      }
+
+      body { 
+        background-color: #0d001a; 
+        display: flex; 
+        flex-direction: column;
+        justify-content: flex-start; 
+        align-items: center; 
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        /* Massive bottom padding to allow the long CV to scroll fully */
+        padding: 60px 0 1200px 0; 
+        touch-action: manipulation;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .arcade-machine {
+        background: #1a0033;
+        width: 580px; height: 420px;
+        border: 6px solid #ff00ff;
+        border-radius: 40px;
+        box-shadow: 0 0 60px #ff00ff, inset 0 0 30px #000;
+        position: relative; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center;
+        border-bottom: 25px solid #111;
+        z-index: 1000;
+        max-width: 95vw; /* Prevents overflow on narrow screens */
+      }
+
+      /* RESTORED SHAPE: GLOWING ORB TANK */
+      .orb-tank {
+        width: 220px; height: 130px;
+        background: rgba(0, 255, 255, 0.05);
+        border: 4px solid #00ffff;
+        border-radius: 50% 50% 15% 15%; 
+        margin-top: 84px; position: relative;
+        box-shadow: inset 0 0 25px #00ffff, 0 0 15px #00ffff;
+        overflow: hidden;
+      }
+
+      .orb {
+        position: absolute; width: 28px; height: 28px; 
+        border-radius: 50%; background: #ff00ff;
+        box-shadow: 0 0 15px #ff00ff;
+        animation: float 3s infinite ease-in-out;
+      }
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+      /* NEON PINK LEVER (GET INFO) */
+      .lever-system {
+        position: absolute; right: 35px; top: 110px;
+        display: flex; flex-direction: column; align-items: center;
+      }
+      .lever-housing {
+        width: 45px; height: 180px; background: #222; border: 3px solid #444;
+        border-radius: 8px; position: relative; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lever-arm {
+        width: 14px; height: 140px; background: #ff00ff;
+        position: absolute; left: 14px; top: -80px;
+        border-radius: 6px; transition: transform 0.4s;
+        transform-origin: bottom center;
+        box-shadow: 0 0 20px #ff00ff;
+      }
+      .lever-arm::before {
+        content: ""; position: absolute; top: -25px; left: -8px;
+        width: 30px; height: 30px; background: #ff00ff; border-radius: 50%;
+        box-shadow: 0 0 25px #ff00ff;
+      }
+      .lever-pulled .lever-arm { transform: rotateX(150deg); }
+
+      /* CRANK HANDLE (TAP FOR CV) */
+      .crank-handle {
+        width: 95px; height: 95px;
+        background: #00ffff; border: 6px solid #111;
+        border-radius: 50%; cursor: pointer;
+        transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 8px 0 #008888; margin-top: 30px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .crank-handle:active { transform: scale(0.9) rotate(15deg); }
+      .crank-handle::after { content: ""; width: 60%; height: 8px; background: #111; border-radius: 5px; }
+
+      /* OUTPUTS - TICKETS & RIBBONS */
+      .prize-ticket {
+        position: absolute; top: 420px; right: 40px;
+        width: 180px; height: auto;
+        background: #ffcc00; 
+        border-left: 6px dotted #111; border-right: 6px dotted #111;
+        padding: 15px; box-sizing: border-box;
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 1s steps(15), z-index 0.01s;
+        z-index: 10; color: #111; font-family: 'VT323', monospace;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      }
+
+      .ribbon-cv {
+        position: absolute; top: 420px; left: 50%; 
+        transform: translateX(-50%) scaleY(0);
+        width: 540px; height: auto;
+        background: linear-gradient(180deg, #00ffff, #ff00ff);
+        padding: 3px;
+        transform-origin: top;
+        transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), z-index 0.01s;
+        z-index: 10;
+        max-width: 92vw;
+      }
+
+      .ribbon-inner {
+        background: #0d001a; height: 100%; padding: 40px;
+        color: #ffffff; font-family: 'Space Mono', monospace;
+        font-size: 13px; box-sizing: border-box; line-height: 1.6;
+      }
+
+      /* ANIMATION CLASSES */
+      .dispensing-ticket { transform: scaleY(1) !important; }
+      .dispensed-cv { transform: translateX(-50%) scaleY(1) !important; }
+
+      .header-text {
+        font-family: 'Bungee Outline', cursive; color: #fff;
+        font-size: 36px; position: absolute; top: 15px; text-shadow: 0 0 20px #00ffff;
+      }
+      
+      .section-title { color: #00ffff; font-weight: bold; border-bottom: 2px solid #333; display: block; margin-top: 20px; font-size: 16px; text-transform: uppercase; }
+      .win-item { color: #ff00ff; font-weight: bold; margin: 12px 0; border-left: 4px solid #ff00ff; padding-left: 12px; }
+      
+      a { color: #111; text-decoration: underline; }
+      .ribbon-inner a { color: #00ffff; }
+    </style>
+</head>
+<body>
+
+<div class="arcade-machine">
+  <div class="header-text">AI ARCADE</div>
+
+  <div class="orb-tank">
+    <div class="orb" style="top:60px; left:45px; animation-delay: 0.1s;"></div>
+    <div class="orb" style="top:55px; left:130px; animation-delay: 0.5s; background:#00ffff; box-shadow:0 0 15px #00ffff;"></div>
+    <div class="orb" style="top:25px; left:90px; animation-delay: 0.8s;"></div>
+  </div>
+
+  <div class="lever-system">
+    <div class="lever-housing" id="ticket-lever" onclick="printTicket()">
+        <div class="lever-arm"></div>
+    </div>
+    <p style="color:#ff00ff; font-family:'Outfit'; font-size:11px; margin-top:8px; font-weight:bold; letter-spacing:1px;">SLIDE FOR INFO</p>
+  </div>
+
+  <div class="crank-handle" id="main-crank" onclick="toggleCV()"></div>
+  <p style="color:#00ffff; font-family:'Outfit'; font-size:12px; margin-top:10px; font-weight:bold; letter-spacing:1px;">TAP FOR CV</p>
+
+  <div class="prize-ticket" id="contact-ticket">
+    <div style="text-align:center; font-size:24px; border-bottom: 2px dashed #111; padding-bottom:5px;">CONTACT</div>
+    <p style="margin-top:15px; font-size:16px; line-height:1.8;">
+      <b>RAWAN ALJESHI</b> <br>
+      📧 <a href="mailto:Rawanaj03@gmail.com">Email Me</a><br>
+      🔗 <a href="https://www.linkedin.com/in/rawan-aljeshi-b539741b8/" target="_blank">LinkedIn</a> <br>
+      💻 <a href="https://github.com/rawan0336" target="_blank">GitHub Profile</a> <br>
+      <div style="text-align:center; margin-top:30px; border-top: 2px dashed #111; font-size:14px; padding-top:10px;">
+      LOCATION: DAMMAM, SA <br>
+      VERSION 2026.1
+    </div>
+    </p>
+  </div>
+
+  <div class="ribbon-cv" id="main-cv">
+    <div class="ribbon-inner">
+      <h2 style="font-family:'Outfit'; color:#00ffff; margin:0; font-size:32px; letter-spacing:2px;">RAWAN ALJESHI</h2> 
+      <p style="font-size:14px; color:#bdc3c7; margin-top:5px;">B.S ARTIFICIAL INTELLIGENCE </p> 
+      <p style="font-size:12px; color:#bdc3c7;"> IMAM ABDULRAHMAN BIN FAISAL UNIVERSITY | 2020 - 2025</p> 
+      
+      <span class="section-title"> ACHIEVEMENTS</span>
+       
+      <div class="win-item"><strong style="color: #ffffff;">🏆 GlaucoVision (SAMSUNG  INNOVATION CAMPUS - Misk Skills) - Dec 2025</strong><br>1st Place Winner. Designed AI-powered glaucoma detection system using U-Net (91.99% accuracy).</div>
+
+      <div class="win-item"><strong style="color: #ffffff;">🏆 MASARRAH (Tuwaiq Academy) - Sep 2025  </strong><br>1st Place for Best UX Design Project in "User Experience: From Analysis to Decision" course.</div>
+
+      <div class="win-item"><strong style="color: #ffffff;">🏆 Align Project (Wetaan Internship) Jun- Aug 2024</strong><br>1st Place Winner among all cohorts. Developed an influencer filtering tool for marketing optimization.</div> 
+
+      <span class="section-title">EXPERIENCE & PROJECTS</span>
+      <div class="win-item" style="color: #ffffff;">
+        <p><b> D-MIND | Graduation Project (Aug 24-May 25):</b> SBERT & LightGBM powered automation for construction requests. 40% efficiency boost.</p>
+      </div>
+      <div class="win-item" style="color: #ffffff;">
+        <p><strong> Defaulter Detection System (2025):</strong> Random-Forest loan prediction system achieving 93.50% accuracy.</p>
+      </div>
+      <div class="win-item" style="color: #ffffff;">
+        <p><strong> Smart Summarizer and Story Teller (2024):</strong>  Created text summarizer & story generator using ChatGPT API.</p>
+      </div>
+
+      <span class="section-title">PUBLICATIONS</span>
+      <p><strong>Springer Publication (Oct 2025):</strong> "A Cutting-Edge Intelligent Model for Robust Semantic Search Solutions." DOI: 10.1007/978-3-031-97613-1_38</p>
+<span class="section-title">LICENSE</span>
+      <p>Engineering Specialist from Saudi Council of Engineers (SCE).</p> 
+
+
+      <span class="section-title">SKILLS & TOOLS</span>
+      <p><b>Languages:</b> Python, C++, SQL, R <br>
+         <b>AI:</b> PyTorch, TensorFlow, Scikit-learn, LLMs <br>
+         <b>Ops:</b> Azure ML, Dataiku, PowerBI, Git <br>
+         <b>Design:</b> Figma, User Experience </p>
+
+      <span class="section-title">LANGUAGES</span>
+      <p>English (Professional) | Arabic (Native)</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  let crankAngle = 0;
+  let cvOut = false;
+  let ticketOut = false;
+  let layerCounter = 100;
+
+  function toggleCV() {
+    crankAngle += 360;
+    const crank = document.getElementById('main-crank');
+    crank.style.transform = `rotate(${crankAngle}deg)`;
+    
+    const cv = document.getElementById('main-cv');
+    cvOut = !cvOut;
+    
+    if(cvOut) {
+        layerCounter++;
+        cv.style.zIndex = layerCounter;
+        cv.classList.add('dispensed-cv');
+    } else {
+        cv.classList.remove('dispensed-cv');
+    }
+  }
+
+  function printTicket() {
+    const lever = document.getElementById('ticket-lever');
+    const ticket = document.getElementById('contact-ticket');
+    
+    // Pull animation
+    lever.classList.add('lever-pulled');
+    
+    setTimeout(() => {
+        ticketOut = !ticketOut;
+        if(ticketOut) {
+            layerCounter++;
+            ticket.style.zIndex = layerCounter;
+            ticket.classList.add('dispensing-ticket');
+        } else {
+            ticket.classList.remove('dispensing-ticket');
+        }
+        // Return lever to position
+        setTimeout(() => lever.classList.remove('lever-pulled'), 400);
+    }, 250);
+  }
+</script>
+
+</body>
+</html>
